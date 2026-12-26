@@ -8,11 +8,19 @@ env/
 venv/
 
 # Local outputs & plots
+crunchrelu_plots/
 polyrelu_plots/
+data/
+runs/
 *.png
 *.pt
 *.pth
 *.ckpt
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
 
 # IDEs
 .vscode/
