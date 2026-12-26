@@ -106,4 +106,4 @@ See [`PROVENANCE.md`](PROVENANCE.md) for the full record and [`CHANGELOG.md`](CH
 
 ## License
 
-This repository is source-available for research, evaluation, and educational review under the terms in [`LICENSE`](LICENSE). No license is granted to reproduce, modify, distribute, sublicense, sell, or commercially exploit the source code or derivative works without prior written permission from the copyright holder. (The separate `polycrunch` library is MIT-licensed.)
+MIT — see [`LICENSE`](LICENSE). Same license as the `polycrunch` library.

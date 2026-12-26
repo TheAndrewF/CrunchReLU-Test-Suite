@@ -3,6 +3,7 @@
 ## v0.3.0 — 2026-12-26
 
 ### Changed
+- **Relicensed under the MIT License** (same as `polycrunch`, copyright CrunchSolutions) to make reuse and modification easy for researchers; replaced the previous all-rights-reserved notice.
 - **Renamed PolyReLU → CrunchReLU** throughout the suite:
   - `src/PolyReLU.py` → `src/CrunchReLU.py`
   - `CubicPolyReLU` → `CubicCrunchReLU`, `QuinticPolyReLU` → `QuinticCrunchReLU`
