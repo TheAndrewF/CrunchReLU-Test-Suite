@@ -37,7 +37,7 @@ import torch.optim as optim  # noqa: E402
 from torch.utils.data import DataLoader  # noqa: E402
 from torchvision import datasets, transforms  # noqa: E402
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 _LEGACY_HINT = (
     "PolyReLU was renamed to CrunchReLU in v0.3.0; "

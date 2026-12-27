@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.3.1 — 2026-12-27
+
+### Changed
+- GitHub account renamed from `CrunchSolutions` to `TheAndrewF`: repository URL, `LICENSE` copyright, `README.md` links, and `PROVENANCE.md` now use `TheAndrewF`. No code changes.
+
 ## v0.3.0 — 2026-12-26
 
 ### Changed

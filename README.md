@@ -24,7 +24,7 @@ Two variants of the middle polynomial `P` are provided:
 | Cubic | `CubicCrunchReLU` | `cubic_crunchrelu_numpy` | C1 (value + slope continuous) |
 | Quintic | `QuinticCrunchReLU` | `quintic_crunchrelu_numpy` | C2 (value + slope + curvature continuous) |
 
-For the packaged library version (NumPy, PyTorch, and Triton/CUDA kernels), see [`polycrunch`](https://github.com/CrunchSolutions/polycrunch) on [PyPI](https://pypi.org/project/polycrunch/).
+For the packaged library version (NumPy, PyTorch, and Triton/CUDA kernels), see [`polycrunch`](https://github.com/TheAndrewF/polycrunch) on [PyPI](https://pypi.org/project/polycrunch/).
 
 ## Quick start
 
@@ -98,7 +98,7 @@ Re-run the CLI above to reproduce or extend these results.
 
 ## Naming history
 
-- **2026-10-01** — Repository created as `CrunchSolutions/PolyReLU-Test-Suite`; initial commit `79c6ebb` added `src/PolyReLU.py` with `CubicPolyReLU` and `QuinticPolyReLU`.
+- **2026-10-01** - Repository created as `CrunchSolutions/PolyReLU-Test-Suite` (now `TheAndrewF/CrunchReLU-Test-Suite`); initial commit `79c6ebb` added `src/PolyReLU.py` with `CubicPolyReLU` and `QuinticPolyReLU`.
 - **2026-12-26** — "PolyReLU" was already in use elsewhere (PolyCom, [arXiv:2411.03884](https://arxiv.org/abs/2411.03884); private-inference work such as [arXiv:2306.08538](https://arxiv.org/abs/2306.08538)), so the activation was renamed **CrunchReLU**. The library `polycrunch` shipped 0.3.0 under the new name, and this repository was updated to match.
 - **Preserved for remembrance:** `CubicPolyReLU`, `QuinticPolyReLU`, `cubic_polyrelu_numpy`, `quintic_polyrelu_numpy`, legacy `"Cubic PolyReLU"` / `"Quintic PolyReLU"` names in `activation_numpy` / `derivative_numpy`, the legacy plot method names, and the `src/PolyReLU.py` entry-point shim all still work and emit `DeprecationWarning`. The git tag `polyrelu-era` marks the final PolyReLU-named commit (`79c6ebb`).
 

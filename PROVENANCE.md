@@ -10,6 +10,7 @@ This repository records the naming history of the activation function now called
 | 2026-12-26 | `polycrunch` 0.2.0 was first published to PyPI with the activation named PolyReLU (`v0.2.0`, commit `3f1ef6c` in `CrunchSolutions/polycrunch`). |
 | 2026-12-26 | The activation was renamed **CrunchReLU** in `polycrunch` 0.3.0 (commit `6bc5e41`, tag `v0.3.0`). PolyReLU-era names were kept as deprecated aliases. |
 | 2026-12-26 | This repository was renamed to `CrunchSolutions/CrunchReLU-Test-Suite` and updated to CrunchReLU in v0.3.0 (tag `v0.3.0`). GitHub redirects the old repository URL. |
+| 2026-12-27 | The GitHub account was renamed from `CrunchSolutions` to `TheAndrewF`; this repository is now `TheAndrewF/CrunchReLU-Test-Suite` (v0.3.1). Earlier commits and `polycrunch` 0.2.0/0.3.0 artifacts retain the historical `CrunchSolutions` name. |
 
 ## Why the name changed
 
@@ -31,6 +32,6 @@ Preserved as a remembrance, not as the recommended API:
   - NumPy functions `cubic_polyrelu_numpy`, `quintic_polyrelu_numpy`
   - name strings `"Cubic PolyReLU"` / `"Quintic PolyReLU"` accepted by `activation_numpy` and `derivative_numpy`
   - plot methods `ActivationPlotter.plot_learned_polyrelu_curves` and `ActivationPlotter.plot_learned_polyrelu_derivatives`
-- **Old repository name:** `CrunchSolutions/PolyReLU-Test-Suite` (GitHub redirects to the renamed repository).
+- **Old repository names:** `CrunchSolutions/PolyReLU-Test-Suite` and `CrunchSolutions/CrunchReLU-Test-Suite` (GitHub redirects to the current `TheAndrewF/CrunchReLU-Test-Suite` repository while the old account name remains unclaimed).
 - **Old README:** preserved in git history at `79c6ebb`; the current README keeps the historical preliminary results with an explicit caveat.
 - **PyPI:** the original `polycrunch` 0.2.0 release (PolyReLU API) remains available and untouched; 0.3.0 is the CrunchReLU release.
