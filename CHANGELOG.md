@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.2 ? 2027-01-01
+
+### Fixed
+- Corrected the quintic `CrunchReLU` coefficients so the middle polynomial actually satisfies the documented `C^2` boundary conditions at `x = ?1`. With the intended conditions `P(1) = 1`, `P'(1) = 1`, `P''(1) = 0`, `P'(0) = a`, `P'(-1) = b`, and `P''(-1) = 0`, the unique solution includes a generally nonzero `x^4` term (`c4 = (b - 1) / 16`); the previous implementation omitted `x^4` and did not satisfy the endpoint slope or curvature conditions.
+- Updated the PyTorch forward pass, NumPy reference implementation, analytical NumPy derivative, and `_quintic_coefficients` to include `c4`.
+- Added boundary-condition tests asserting `P(1) = 1`, `P'(1) = 1`, `P'(-1) = b`, `P'(0) = a`, and `P''(?1) = 0` for the quintic, plus endpoint `C^1` checks for both variants.
+
 ## v0.3.1 — 2026-12-27
 
 ### Changed

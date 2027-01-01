@@ -133,8 +133,8 @@ def test_boundary_values_and_continuity():
         assert y[4] == pytest.approx(1.0)
         assert y[5] == pytest.approx(1.0 + eps)
 
-    # Cubic is C1: f'(-1) = b, f'(1) = 1 from both sides.
-    for display in ("Cubic CrunchReLU",):
+    # Both variants are C1 at the joins: f'(-1) = b, f'(1) = 1, f'(0) = a.
+    for display in ("Cubic CrunchReLU", "Quintic CrunchReLU"):
         d = cr.derivative_numpy(probes, display, a, b)
         assert d[0] == pytest.approx(b)
         assert d[1] == pytest.approx(b)
@@ -142,6 +142,35 @@ def test_boundary_values_and_continuity():
         assert d[3] == pytest.approx(1.0)
         assert d[4] == pytest.approx(1.0)
         assert d[5] == pytest.approx(1.0)
+        assert cr.derivative_numpy(0.0, display, a, b) == pytest.approx(a)
+
+    # Quintic is C2: P''(-1) = P''(1) = 0 (the linear tails have zero
+    # curvature). Estimate P'' at the joins as the one-sided slope of the
+    # analytic first derivative; the O(h) truncation error is negligible.
+    h = 1e-5
+    d = cr.derivative_numpy(
+        np.array([-1.0, -1.0 + h, 1.0 - h, 1.0]),
+        "Quintic CrunchReLU",
+        a,
+        b,
+    )
+    second_left_join = (d[1] - d[0]) / h
+    second_right_join = (d[3] - d[2]) / h
+    assert second_left_join == pytest.approx(0.0, abs=1e-4)
+    assert second_right_join == pytest.approx(0.0, abs=1e-4)
+
+
+@pytest.mark.parametrize("a, b", [(0.0, 0.0), (0.5, 0.1), (-0.4, 0.7), (1.3, 0.45)])
+def test_polynomial_boundary_conditions(a, b):
+    """Directly check the defining constraints P(1)=1, P'(1)=1, P'(-1)=b."""
+    for display in ("Cubic CrunchReLU", "Quintic CrunchReLU"):
+        x = np.array([-1.0, 0.0, 1.0])
+        f = cr.activation_numpy(x, display, a, b)
+        d = cr.derivative_numpy(x, display, a, b)
+        assert f[2] == pytest.approx(1.0, abs=1e-12)
+        assert d[2] == pytest.approx(1.0, abs=1e-12)
+        assert d[0] == pytest.approx(b, abs=1e-12)
+        assert d[1] == pytest.approx(a, abs=1e-12)
 
 
 def test_legacy_class_and_function_aliases_warn():

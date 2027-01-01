@@ -11,6 +11,7 @@ This repository records the naming history of the activation function now called
 | 2026-12-26 | The activation was renamed **CrunchReLU** in `polycrunch` 0.3.0 (commit `6bc5e41`, tag `v0.3.0`). PolyReLU-era names were kept as deprecated aliases. |
 | 2026-12-26 | This repository was renamed to `CrunchSolutions/CrunchReLU-Test-Suite` and updated to CrunchReLU in v0.3.0 (tag `v0.3.0`). GitHub redirects the old repository URL. |
 | 2026-12-27 | The GitHub account was renamed from `CrunchSolutions` to `TheAndrewF`; this repository is now `TheAndrewF/CrunchReLU-Test-Suite` (v0.3.1). Earlier commits and `polycrunch` 0.2.0/0.3.0 artifacts retain the historical `CrunchSolutions` name. |
+| 2027-01-01 | v0.3.2 corrected the quintic CrunchReLU coefficients so the documented `C^2` join conditions at `x = ?1` hold; the naming and earlier artifacts are unchanged. |
 
 ## Why the name changed
 

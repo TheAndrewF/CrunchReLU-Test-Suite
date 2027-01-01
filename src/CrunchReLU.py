@@ -8,7 +8,9 @@ CrunchReLU is a learnable piecewise-polynomial activation:
 
 where P is cubic (C1-smooth at +/-1) or quintic (C2-smooth at +/-1),
 ``a = P'(0)`` and ``b = P'(-1)`` (the slope of the linear tail below -1,
-clamped to be non-negative in the forward pass).
+clamped to be non-negative in the forward pass). The cubic and quintic
+constraints P(1) = 1, P'(1) = 1, P'(0) = a and P'(-1) = b, plus
+P''(+/-1) = 0 for the quintic, determine the coefficients uniquely.
 
 Run ``python src/CrunchReLU.py`` for the interactive benchmark tournament,
 or pass ``--yes`` plus options for a non-interactive run (see ``--help``).
@@ -37,7 +39,7 @@ import torch.optim as optim  # noqa: E402
 from torch.utils.data import DataLoader  # noqa: E402
 from torchvision import datasets, transforms  # noqa: E402
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 _LEGACY_HINT = (
     "PolyReLU was renamed to CrunchReLU in v0.3.0; "
@@ -69,13 +71,20 @@ def _cubic_coefficients(a, b):
 
 
 def _quintic_coefficients(a, b):
-    """Coefficients (c0, c1, c2, c3, c5) of P(x) on [-1, 1] (c4 = 0)."""
+    """Coefficients (c0, c1, c2, c3, c4, c5) of P(x) on [-1, 1].
+
+    The six conditions P(1) = 1, P'(1) = 1, P''(1) = 0, P'(0) = a,
+    P'(-1) = b and P''(-1) = 0 determine all six coefficients. The x^4
+    coefficient is generally nonzero: forcing c4 = 0 makes the boundary
+    conditions inconsistent unless b = 1.
+    """
     c1 = a
-    c2 = (1.0 - b) / 4.0
-    c3 = (5.0 + 3.0 * b - 8.0 * a) / 8.0
-    c5 = (3.0 * a - 1.0 - b) / 8.0
-    c0 = 1.0 - c5 - c3 - c2 - c1
-    return c0, c1, c2, c3, c5
+    c2 = 3.0 * (1.0 - b) / 8.0
+    c3 = (1.0 + b - 2.0 * a) / 3.0
+    c4 = (b - 1.0) / 16.0
+    c5 = (2.0 * a - b - 1.0) / 10.0
+    c0 = 1.0 - c5 - c4 - c3 - c2 - c1
+    return c0, c1, c2, c3, c4, c5
 
 
 def _cubic_torch(x: torch.Tensor, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
@@ -103,19 +112,20 @@ def _cubic_torch(x: torch.Tensor, a: torch.Tensor, b: torch.Tensor) -> torch.Ten
 def _quintic_torch(x: torch.Tensor, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
     """Functional quintic CrunchReLU forward pass in PyTorch."""
     b_eff = torch.clamp(b, min=0.0)
-    c0, c1, c2, c3, c5 = _quintic_coefficients(a, b_eff)
+    c0, c1, c2, c3, c4, c5 = _quintic_coefficients(a, b_eff)
 
     x_clamped = torch.clamp(x, min=-1.0, max=1.0)
     x2 = x_clamped ** 2
     x4 = x2 ** 2
     polynomial = (
         c5 * x4 * x_clamped
+        + c4 * x4
         + c3 * x2 * x_clamped
         + c2 * x2
         + c1 * x_clamped
         + c0
     )
-    p_minus_one = -c5 - c3 + c2 - c1 + c0
+    p_minus_one = -c5 + c4 - c3 + c2 - c1 + c0
     negative = b_eff * (x + 1.0) + p_minus_one
 
     return torch.where(
@@ -367,19 +377,20 @@ def quintic_crunchrelu_numpy(x, a, b):
     """NumPy reference implementation of :class:`QuinticCrunchReLU`."""
     x = np.asarray(x)
     a, b = _np_ab(a, b)
-    c0, c1, c2, c3, c5 = _quintic_coefficients(a, b)
+    c0, c1, c2, c3, c4, c5 = _quintic_coefficients(a, b)
 
     x_clamped = np.clip(x, -1.0, 1.0)
     x2 = x_clamped ** 2
     x4 = x2 ** 2
     polynomial = (
         c5 * x4 * x_clamped
+        + c4 * x4
         + c3 * x2 * x_clamped
         + c2 * x2
         + c1 * x_clamped
         + c0
     )
-    p_minus_one = -c5 - c3 + c2 - c1 + c0
+    p_minus_one = -c5 + c4 - c3 + c2 - c1 + c0
     negative = b * (x + 1.0) + p_minus_one
 
     return np.where(
@@ -510,9 +521,10 @@ def derivative_numpy(x, activation_name, a=None, b=None):
         if a is None or b is None:
             raise ValueError("CrunchReLU requires both `a` and `b`.")
         a_val, b_val = float(a), max(0.0, float(b))
-        _, c1, c2, c3, c5 = _quintic_coefficients(a_val, b_val)
+        _, c1, c2, c3, c4, c5 = _quintic_coefficients(a_val, b_val)
         inside = (
             5.0 * c5 * x ** 4
+            + 4.0 * c4 * x ** 3
             + 3.0 * c3 * x ** 2
             + 2.0 * c2 * x
             + c1

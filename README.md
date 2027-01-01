@@ -24,6 +24,8 @@ Two variants of the middle polynomial `P` are provided:
 | Cubic | `CubicCrunchReLU` | `cubic_crunchrelu_numpy` | C1 (value + slope continuous) |
 | Quintic | `QuinticCrunchReLU` | `quintic_crunchrelu_numpy` | C2 (value + slope + curvature continuous) |
 
+The middle polynomials are pinned by the boundary conditions `P(1) = 1`, `P'(1) = 1`, `P'(0) = a`, and `P'(-1) = b`; the quintic additionally imposes `P''(-1) = P''(1) = 0` (the linear tails have zero curvature). The quintic therefore includes a generally nonzero `x^4` term. **v0.3.2** fixes the quintic coefficients, which previously omitted `x^4` and did not satisfy the endpoint slope/curvature conditions.
+
 For the packaged library version (NumPy, PyTorch, and Triton/CUDA kernels), see [`polycrunch`](https://github.com/TheAndrewF/polycrunch) on [PyPI](https://pypi.org/project/polycrunch/).
 
 ## Quick start
@@ -81,7 +83,7 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-The test suite checks the PyTorch modules against the NumPy reference implementations, `torch.autograd.gradcheck` in float64, finite outputs/gradients on `[-100, 100]` in float32 and bfloat16, derivative consistency, the deprecated PolyReLU-era aliases, the legacy `src/PolyReLU.py` shim, and basic plotting/CLI helpers.
+The test suite checks the PyTorch modules against the NumPy reference implementations, `torch.autograd.gradcheck` in float64, finite outputs/gradients on `[-100, 100]` in float32 and bfloat16, derivative consistency, endpoint value/slope conditions (`P(1) = 1`, `P'(1) = 1`, `P'(-1) = b`, `P'(0) = a`) and quintic curvature continuity (`P''(?1) = 0`), the deprecated PolyReLU-era aliases, the legacy `src/PolyReLU.py` shim, and basic plotting/CLI helpers.
 
 ## Preliminary results (historical)
 
